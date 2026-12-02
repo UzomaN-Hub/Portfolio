@@ -23,16 +23,26 @@ export function Motion() {
       const tick = (t: number) => lenis.raf(t * 1000);
       gsap.ticker.add(tick);
 
-      // Scroll speed drives marquee speed: scroll faster and the bands speed up, then ease back.
-      const marq = document.getAnimations().filter((a) => (a as CSSAnimation).animationName?.startsWith("marq-"));
+      // Scroll speed drives marquee speed. Every value is clamped to a finite range, and a watchdog
+      // restarts any loop that has stopped, so the bands can never stall (for example after a reload).
+      const collect = () =>
+        document.getAnimations().filter((a) => (a as CSSAnimation).animationName?.startsWith("marq-"));
+      let marq = collect();
       let target = 1;
       let rate = 1;
+      let frame = 0;
       lenis.on("scroll", ({ velocity }: { velocity: number }) => {
-        target = Math.max(target, 1 + Math.min(Math.abs(velocity) * 0.35, 7));
+        const v = Number.isFinite(velocity) ? Math.abs(velocity) : 0;
+        target = Math.min(8, Math.max(target, 1 + Math.min(v * 0.35, 7)));
       });
       const ease = () => {
         target += (1 - target) * 0.04;
         rate += (target - rate) * 0.1;
+        rate = Number.isFinite(rate) ? Math.min(8, Math.max(1, rate)) : 1;
+        if (++frame % 60 === 0) {
+          if (marq.length === 0 || marq.some((a) => a.playState === "idle")) marq = collect();
+          for (const a of marq) if (a.playState === "paused") a.play();
+        }
         for (const a of marq) a.playbackRate = rate;
       };
       gsap.ticker.add(ease);
