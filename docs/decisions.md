@@ -35,3 +35,12 @@ Role tables, bug lists and design decisions were removed from the portfolio. Tha
 
 ## D-012 Tavnit Technologies added
 Founder, 2026 to present, same period as StackWise. Described only as Uzoma gave it: a software company building reliable systems and websites for clients. Shown in the hero, experience, marquee, footer and meta description. Capitalisation rule: Full-Stack always has capital F and S.
+
+## D-013 Marquee cannot stall
+The scroll-speed boost clamps every value to a finite range, and a watchdog restarts any CSS loop that is paused or idle. Hover no longer pauses the bands. Under reduced motion the bands slow down instead of stopping; the float, pulse, sweep and caret loops are turned off.
+
+## D-014 More ongoing motion
+Section labels have a blinking caret, the stack grid sweeps an accent line across one cell at a time, the SiteOrbit screenshot cross-fades between dark and light, and a scroll-progress line runs across the top of the page.
+
+## D-015 Crawler policy
+Everyone is allowed. AI search and training bots are listed by name so the intent is explicit. `llms.txt` and `llms-full.txt` are generated from site data.

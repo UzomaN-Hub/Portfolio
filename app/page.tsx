@@ -12,7 +12,7 @@ function SecHead({ n, name, title, lede }: { n: string; name: string; title: str
     <div className="sec-head">
       <div>
         <div className="rule" />
-        <div className="label"><b>{n}</b> / {name}</div>
+        <div className="label caret"><b>{n}</b> / {name}</div>
       </div>
       <div data-reveal>
         <h2 className="h2">{title}</h2>
@@ -26,6 +26,7 @@ export default function Home() {
   return (
     <>
       <Motion />
+      <div className="progress" aria-hidden="true" />
       <header className="header">
         <div className="wrap">
           <a href="#top" className="brand">Uzoma Nwaiwu</a>
@@ -119,9 +120,9 @@ export default function Home() {
 
             <div className="shot-panel" data-reveal>
               <div className="bar mono"><span>The builder</span><span>Light and dark</span></div>
-              <div className="shot" data-parallax>
-                <Image className="for-dark" src="/work/siteorbit-builder-dark.png" alt="SiteOrbit page builder with the section list, canvas and properties panel" width={1440} height={900} sizes="(max-width: 1240px) 100vw, 1200px" />
-                <Image className="for-light" src="/work/siteorbit-builder-light.png" alt="SiteOrbit page builder in light mode" width={1440} height={900} sizes="(max-width: 1240px) 100vw, 1200px" />
+              <div className="shot xfade" data-parallax>
+                <Image src="/work/siteorbit-builder-dark.png" alt="SiteOrbit page builder with the section list, canvas and properties panel" width={1440} height={900} sizes="(max-width: 1240px) 100vw, 1200px" />
+                <Image src="/work/siteorbit-builder-light.png" alt="" aria-hidden="true" width={1440} height={900} sizes="(max-width: 1240px) 100vw, 1200px" />
               </div>
               <div className="shot-row">
                 <div>
@@ -184,8 +185,8 @@ export default function Home() {
           <div className="wrap">
             <SecHead n="04" name="Stack" title="What I reach for, and use in production." />
             <div className="stack-grid">
-              {stack.map((s) => (
-                <div className="stack-cell" key={s.group} data-reveal>
+              {stack.map((s, i) => (
+                <div className="stack-cell" key={s.group} data-reveal style={{ ["--i" as string]: i }}>
                   <h3>{s.group}</h3>
                   <p>{s.items}</p>
                 </div>

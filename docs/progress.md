@@ -15,7 +15,7 @@
 
 - [ ] Review the first look with Uzoma; adjust copy, spacing, motion.
 - [ ] Real contact route (Resend, honeypot, rate limit). The form currently opens the visitor's mail app.
-- [ ] SEO: JSON-LD, sitemap, robots, `llms.txt`, OG image, favicon, manifest.
+- [x] SEO: JSON-LD, sitemap, robots (AI crawlers named), `llms.txt` and `llms-full.txt`, OG image, icons, manifest, security headers. See docs/seo.md.
 - [ ] `/work/siteorbit` case study page.
 - [ ] CI (typecheck, lint, build, Playwright and axe), Lighthouse budgets, Dependabot.
 - [ ] Vercel deploy to `uzoma-nwaiwu.vercel.app`.
