@@ -22,8 +22,6 @@
 
 ## Waiting on Uzoma
 
-- [ ] SiteOrbit hosting: the CV says Railway for the API, the repo's progress log earlier said Render. Which is live?
-- [ ] Is "Port Harcourt, Nigeria" still the location to show? The CV only says Nigeria.
-- [ ] Availability line and preferred contact method.
+- [x] SiteOrbit API is on Render (confirmed). Location shown as Nigeria. No availability line.
 - [ ] Recommendations: which people to add, with permission.
 - [ ] Other projects to add after SiteOrbit.
