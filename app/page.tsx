@@ -113,7 +113,7 @@ export default function Home() {
                 <div><dt>What I built</dt><dd>The Next.js frontend and the FastAPI backend</dd></div>
                 <div><dt>Frontend</dt><dd>Next.js, TypeScript, Zustand, TanStack Query</dd></div>
                 <div><dt>Backend</dt><dd>FastAPI, PostgreSQL, JWT access and refresh tokens, Google OAuth2</dd></div>
-                <div><dt>Hosting</dt><dd>Vercel for the frontend, Railway for the API</dd></div>
+                <div><dt>Hosting</dt><dd>Vercel for the frontend, Render for the API</dd></div>
                 <div><dt>Tested with</dt><dd>Playwright end to end and axe accessibility, desktop and mobile, both themes</dd></div>
               </dl>
             </div>
