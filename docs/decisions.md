@@ -26,3 +26,12 @@ No em dashes, no arrows on buttons, no sparkles, no decorative badges, no invent
 
 ## D-009 Contact form is a mailto compose for now
 A real server route with Resend, a honeypot and rate limiting comes with the SEO and CI work. The honeypot field is already in the form.
+
+## D-010 Ongoing motion, not just entrance animation
+Added a two-direction marquee band (stack words left, role captions right), a rolling "Now" line and a live Nigeria clock in the hero, a pulsing accent dot, and a slowly floating portrait. All loops are CSS keyframes on transform or opacity, so they stay on the compositor thread. Scroll speed (from Lenis) raises marquee `playbackRate` and eases back. Hover pauses the marquee. Reduced motion turns every loop off.
+
+## D-011 SiteOrbit is a summary, not a case study
+Role tables, bug lists and design decisions were removed from the portfolio. That depth lives in the SiteOrbit repo on GitHub.
+
+## D-012 Tavnit Technologies added
+Founder, 2026 to present, same period as StackWise. Described only as Uzoma gave it: a software company building reliable systems and websites for clients. Shown in the hero, experience, marquee, footer and meta description. Capitalisation rule: Full-Stack always has capital F and S.

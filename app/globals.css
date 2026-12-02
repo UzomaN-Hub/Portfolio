@@ -245,3 +245,47 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 16px; }
   .js [data-reveal] { opacity: 1; transform: none; }
   .btn .roll { transition: none; }
 }
+
+/* Ongoing motion. Transform and opacity only, all disabled under reduced motion. */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+.band { background: var(--panel); color: var(--panel-text); padding: 56px 0; overflow: hidden; border-top: 1px solid var(--line); }
+.marq { overflow: hidden; }
+.marq + .marq { margin-top: 28px; }
+.marq-track { display: flex; width: max-content; will-change: transform; }
+.marq-left { animation: marq-l 46s linear infinite; }
+.marq-right { animation: marq-r 58s linear infinite; }
+.marq:hover .marq-track { animation-play-state: paused; }
+.marq-half { display: flex; flex: none; margin: 0; padding: 0; list-style: none; align-items: center; }
+.marq-half li { display: flex; align-items: center; white-space: nowrap; }
+.marq-half i { font-style: normal; font-family: var(--font-mono); color: var(--accent); padding: 0 0.7em; }
+.marq-half span { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--panel-dim); }
+.marq-big span { font-family: var(--font-display); font-weight: 700; font-size: clamp(44px, 7vw, 104px); letter-spacing: -0.035em; line-height: 1.05; text-transform: none; color: var(--panel-text); }
+.marq-big i { font-size: clamp(28px, 4vw, 56px); }
+@keyframes marq-l { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes marq-r { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+
+/* Hero: rolling "Now" line (five rows, four moves, seamless) */
+.now { display: flex; gap: 14px; align-items: baseline; margin-bottom: 28px; }
+.now .win { display: block; height: 1.7em; overflow: hidden; }
+.now .reel { display: block; animation: reel 12s cubic-bezier(0.7, 0, 0.2, 1) infinite; will-change: transform; }
+.now .reel span { display: block; height: 1.7em; line-height: 1.7em; color: var(--accent-ink); }
+@keyframes reel {
+  0%, 20% { transform: translateY(0); }
+  25%, 45% { transform: translateY(-1.7em); }
+  50%, 70% { transform: translateY(-3.4em); }
+  75%, 95% { transform: translateY(-5.1em); }
+  100% { transform: translateY(-6.8em); }
+}
+.display .dot { display: inline-block; transform-origin: 50% 80%; animation: pulse 2.6s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+.float { animation: float 9s ease-in-out infinite; will-change: transform; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.live { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 8px; animation: blink 1.6s ease-in-out infinite; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .marq-track, .now .reel, .display .dot, .float, .live { animation: none !important; }
+  .marq { overflow-x: auto; }
+}

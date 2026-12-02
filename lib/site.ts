@@ -21,7 +21,15 @@ export const nav = [
 export const experience = [
   {
     when: "2026 to present",
-    role: "Co-founder and full-stack developer",
+    role: "Founder",
+    org: "Tavnit Technologies, Nigeria",
+    points: [
+      "Founded a software company that builds reliable systems and websites for clients.",
+    ],
+  },
+  {
+    when: "2026 to present",
+    role: "Co-Founder and Full-Stack Developer",
     org: "StackWise Solutions, Nigeria",
     points: [
       "Co-founded a software studio that designs and builds custom web applications for clients.",
@@ -30,10 +38,10 @@ export const experience = [
   },
   {
     when: "Sep 2025 to Apr 2026",
-    role: "Software engineer and JavaScript instructor",
+    role: "Software Engineer and JavaScript Instructor",
     org: "Jenga Tech, Nigeria",
     points: [
-      "Built and shipped full-stack features for startup products with Next.js, TypeScript, FastAPI and PostgreSQL (SQLAlchemy, Alembic), from planning to production.",
+      "Built and shipped Full-Stack features for startup products with Next.js, TypeScript, FastAPI and PostgreSQL (SQLAlchemy, Alembic), from planning to production.",
       "Designed secure REST APIs with JWT and OAuth2 authentication and role-based access control.",
       "Containerised services with Docker, wrote Pytest suites, and shipped through CI/CD auto-deploys to Vercel, Railway and Render.",
       "Integrated the OpenAI API, the WhatsApp Cloud API and n8n workflows into products.",
@@ -42,7 +50,7 @@ export const experience = [
   },
   {
     when: "Jan 2025 to Aug 2025",
-    role: "Full-stack developer intern",
+    role: "Full-Stack Developer",
     org: "Jenga Tech, Nigeria",
     points: [
       "Built responsive interfaces with Next.js and Tailwind CSS for live client projects.",
@@ -54,6 +62,12 @@ export const experience = [
 
 export const education = [
   {
+    when: "Nov 2026",
+    title: "Introduction to Agents: AI Agent Evaluation",
+    org: "Mercor, certification",
+    note: "",
+  },
+  {
     when: "Jan 2024 to Dec 2024",
     title: "Certificate in Software Engineering",
     org: "Jenga Tech Institute",
@@ -64,12 +78,6 @@ export const education = [
     title: "Bachelor of Medical Laboratory Science",
     org: "Imo State University",
     note: "Hematology, microbiology, immunology, histopathology and clinical chemistry. Five years of work where a wrong result has a cost.",
-  },
-  {
-    when: "Nov 2026",
-    title: "Introduction to Agents: AI Agent Evaluation",
-    org: "Mercor, certification",
-    note: "",
   },
 ];
 
