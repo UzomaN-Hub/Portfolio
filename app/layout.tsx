@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Uzoma Nwaiwu, software engineer", template: "%s | Uzoma Nwaiwu" },
   description:
-    "Uzoma Nwaiwu is a full-stack software engineer building production web applications with Next.js, FastAPI and PostgreSQL. Co-founder of StackWise Solutions.",
+    "Uzoma Nwaiwu is a Full-Stack Software Engineer building production web applications with Next.js, FastAPI and PostgreSQL. Founder of Tavnit Technologies and co-founder of StackWise Solutions.",
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
 };

@@ -22,6 +22,20 @@ export function Motion() {
       lenis.on("scroll", ScrollTrigger.update);
       const tick = (t: number) => lenis.raf(t * 1000);
       gsap.ticker.add(tick);
+
+      // Scroll speed drives marquee speed: scroll faster and the bands speed up, then ease back.
+      const marq = document.getAnimations().filter((a) => (a as CSSAnimation).animationName?.startsWith("marq-"));
+      let target = 1;
+      let rate = 1;
+      lenis.on("scroll", ({ velocity }: { velocity: number }) => {
+        target = Math.max(target, 1 + Math.min(Math.abs(velocity) * 0.35, 7));
+      });
+      const ease = () => {
+        target += (1 - target) * 0.04;
+        rate += (target - rate) * 0.1;
+        for (const a of marq) a.playbackRate = rate;
+      };
+      gsap.ticker.add(ease);
       gsap.ticker.lagSmoothing(0);
 
       const ctx = gsap.context(() => {
@@ -46,6 +60,7 @@ export function Motion() {
       cleanup = () => {
         ctx.revert();
         gsap.ticker.remove(tick);
+        gsap.ticker.remove(ease);
         lenis.destroy();
         document.documentElement.classList.remove("js");
       };
