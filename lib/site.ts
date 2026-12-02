@@ -7,7 +7,7 @@ export const profile = {
   whatsapp: "https://wa.me/2348137602438",
   linkedin: "https://www.linkedin.com/in/uzoma-nwaiwu",
   github: "https://github.com/UzomaN-Hub",
-  location: "Port Harcourt, Nigeria",
+  location: "Nigeria",
 };
 
 export const nav = [
