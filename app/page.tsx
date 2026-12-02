@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { Btn } from "@/components/Btn";
 import { ContactForm } from "@/components/ContactForm";
+import { LiveClock } from "@/components/LiveClock";
+import { Marquee } from "@/components/Marquee";
 import { Motion } from "@/components/Motion";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { education, experience, nav, profile, stack } from "@/lib/site";
@@ -19,27 +21,6 @@ function SecHead({ n, name, title, lede }: { n: string; name: string; title: str
     </div>
   );
 }
-
-const roles = [
-  ["Owner", "Everything: delete the workspace, manage roles, all create, edit and delete."],
-  ["Admin", "Manage members, create and delete sites, change themes."],
-  ["Editor", "Build pages, save and publish, update content."],
-  ["Viewer", "Read-only builder. The toolbar says so and the editing panels are disabled."],
-];
-
-const broke = [
-  ["Signed-in users bounced to sign-in", "The cookie sync read localStorage while the session lived in sessionStorage, so the auth cookie was cleared on every page load. It now reads the store that holds the session."],
-  ["An open redirect after sign-in", "The redirect parameter was used unchecked. Only same-origin paths pass through safeRedirect() now."],
-  ["Production auth across two hosts", "OAuth redirect and cookie mismatches between the frontend and the API, then CORS and build-time environment variables."],
-  ["SQLite to PostgreSQL", "The first version ran on SQLite. Production runs on PostgreSQL, with Alembic migrations."],
-  ["Edits leaking between sites", "The builder kept the previous page's unsaved blocks after navigation, and publishing skipped unsaved edits. The store resets on unmount and publish saves first."],
-];
-
-const decisions = [
-  ["Removed framer-motion", "Motion is CSS keyframes and one IntersectionObserver. Content is visible without JavaScript and everything stops under reduced motion."],
-  ["Design tokens wipe Tailwind defaults", "bg-slate-900 and rounded-2xl no longer exist, so generic styling cannot creep back in. A lint script catches arbitrary values."],
-  ["Honest pages over placeholder pages", "Forgot password says email reset is not available yet instead of faking a sent link. Fake testimonials, a made-up customer count and dead footer links were deleted."],
-];
 
 export default function Home() {
   return (
@@ -62,7 +43,18 @@ export default function Home() {
         <section className="hero">
           <div className="wrap hero-grid">
             <div>
-              <p className="label" data-hero style={{ marginBottom: 28 }}>Software engineer, full-stack</p>
+              <div className="now label" data-hero>
+                <span>Software Engineer, Full-Stack</span>
+                <span className="win" aria-hidden="true">
+                  <span className="reel">
+                    <span>Founder, Tavnit Technologies</span>
+                    <span>Co-Founder, StackWise Solutions</span>
+                    <span>Next.js, FastAPI, PostgreSQL</span>
+                    <span>Mercor AI agent evaluation</span>
+                    <span>Founder, Tavnit Technologies</span>
+                  </span>
+                </span>
+              </div>
               <h1 className="display">
                 <span className="line-mask"><span>Products that</span></span>
                 <span className="line-mask"><span>keep working</span></span>
@@ -70,7 +62,7 @@ export default function Home() {
               </h1>
               <p className="lede" data-hero>
                 I design and build web applications with Next.js, FastAPI and PostgreSQL. I have taken a multi-tenant SaaS
-                to production, co-founded StackWise Solutions, and taught more than 20 developers JavaScript.
+                to production, founded Tavnit Technologies, co-founded StackWise Solutions, and taught more than 20 developers JavaScript.
               </p>
               <div className="actions" data-hero>
                 <Btn href="#contact">Start a conversation</Btn>
@@ -79,19 +71,26 @@ export default function Home() {
               <dl className="kv" data-hero>
                 <div><dt>Based</dt><dd>{profile.location}</dd></div>
                 <div><dt>Working with</dt><dd>Next.js, FastAPI, PostgreSQL</dd></div>
-                <div><dt>Company</dt><dd>StackWise Solutions</dd></div>
+                <div><dt>Companies</dt><dd>Tavnit Technologies, StackWise Solutions</dd></div>
               </dl>
             </div>
             <div>
-              <div className="portrait">
-                <Image src="/uzoma.jpg" alt="Portrait of Uzoma Nwaiwu" width={1200} height={1500} priority sizes="(max-width: 960px) 100vw, 480px" />
+              <div className="float">
+                <div className="portrait">
+                  <Image src="/uzoma.jpg" alt="Portrait of Uzoma Nwaiwu" width={1200} height={1500} priority sizes="(max-width: 960px) 100vw, 480px" />
+                </div>
               </div>
               <div className="caption label" data-hero>
-                <span>Uzoma Nwaiwu</span>
-                <span>{profile.location}</span>
+                <span><i className="live" aria-hidden="true" />{profile.location}</span>
+                <LiveClock />
               </div>
             </div>
           </div>
+        </section>
+
+        <section className="band" aria-label="Stack and roles">
+          <Marquee dir="left" big label="Stack" items={["Next.js", "FastAPI", "PostgreSQL", "TypeScript", "Python", "Docker", "React", "Redis"]} />
+          <Marquee dir="right" label="Roles" items={["Founder, Tavnit Technologies", "Co-Founder, StackWise Solutions", "Software Engineer", "JavaScript Instructor", "Full-Stack Developer", "SiteOrbit", "Nigeria"]} />
         </section>
 
         <section id="work" className="section">
@@ -119,7 +118,7 @@ export default function Home() {
             </div>
 
             <div className="shot-panel" data-reveal>
-              <div className="bar mono"><span>The builder</span><span>Editor role, light and dark</span></div>
+              <div className="bar mono"><span>The builder</span><span>Light and dark</span></div>
               <div className="shot" data-parallax>
                 <Image className="for-dark" src="/work/siteorbit-builder-dark.png" alt="SiteOrbit page builder with the section list, canvas and properties panel" width={1440} height={900} sizes="(max-width: 1240px) 100vw, 1200px" />
                 <Image className="for-light" src="/work/siteorbit-builder-light.png" alt="SiteOrbit page builder in light mode" width={1440} height={900} sizes="(max-width: 1240px) 100vw, 1200px" />
@@ -130,48 +129,18 @@ export default function Home() {
                     <Image className="for-dark" src="/work/siteorbit-sites-dark.png" alt="SiteOrbit sites list with live and draft status" width={1440} height={900} sizes="(max-width: 760px) 100vw, 590px" />
                     <Image className="for-light" src="/work/siteorbit-sites-light.png" alt="SiteOrbit sites list in light mode" width={1440} height={900} sizes="(max-width: 760px) 100vw, 590px" />
                   </div>
-                  <p className="shot-cap">Sites. Status is a dot and a word.</p>
+                  <p className="shot-cap">Sites</p>
                 </div>
                 <div>
                   <div className="shot">
                     <Image className="for-dark" src="/work/siteorbit-team-dark.png" alt="SiteOrbit team page with member roles" width={1440} height={900} sizes="(max-width: 760px) 100vw, 590px" />
                     <Image className="for-light" src="/work/siteorbit-team-light.png" alt="SiteOrbit team page in light mode" width={1440} height={900} sizes="(max-width: 760px) 100vw, 590px" />
                   </div>
-                  <p className="shot-cap">Team. Four roles, four different products.</p>
+                  <p className="shot-cap">Team</p>
                 </div>
               </div>
             </div>
 
-            <div className="cols-2">
-              <div data-reveal>
-                <h3 className="h3 sub">Four roles, enforced twice</h3>
-                <table className="tbl">
-                  <thead><tr><th>Role</th><th>Can do</th></tr></thead>
-                  <tbody>{roles.map(([r, d]) => <tr key={r}><td>{r}</td><td>{d}</td></tr>)}</tbody>
-                </table>
-                <p className="lede" style={{ fontSize: 16, marginTop: 20 }}>
-                  Permissions are checked in the backend service layer and reflected in the interface. Nothing fails silently.
-                </p>
-              </div>
-              <div data-reveal>
-                <h3 className="h3 sub">What broke, and what changed</h3>
-                <ol className="fixes">
-                  {broke.map(([t, d], i) => (
-                    <li key={t}><span className="n">0{i + 1}</span><div><strong>{t}</strong><span className="d">{d}</span></div></li>
-                  ))}
-                </ol>
-              </div>
-            </div>
-
-            <div style={{ marginTop: 96 }} data-reveal>
-              <h3 className="h3 sub">Decisions I would defend</h3>
-              <ol className="fixes">
-                {decisions.map(([t, d], i) => (
-                  <li key={t}><span className="n">0{i + 1}</span><div><strong>{t}</strong><span className="d">{d}</span></div></li>
-                ))}
-              </ol>
-              <p className="label" style={{ marginTop: 28 }}>More projects are being added.</p>
-            </div>
           </div>
         </section>
 
@@ -247,8 +216,8 @@ export default function Home() {
 
       <footer className="footer">
         <div className="wrap">
-          <span>{profile.name}. Software engineer. {new Date().getFullYear()}.</span>
-          <span>Co-founder, StackWise Solutions</span>
+          <span>{profile.name}. Founder of Tavnit Technologies. {new Date().getFullYear()}.</span>
+          <span>Co-Founder, StackWise Solutions</span>
         </div>
       </footer>
     </>
