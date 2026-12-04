@@ -268,7 +268,9 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; }
 
 /* Hero: rolling "Now" line (five rows, four moves, seamless) */
 .now { display: flex; gap: 14px; align-items: baseline; margin-bottom: 28px; }
-.now .win { display: block; height: 1.7em; overflow: hidden; }
+.now > span { white-space: nowrap; }
+.now .win { display: block; height: 1.7em; overflow: hidden; min-width: 0; max-width: 100%; }
+@media (max-width: 640px) { .now { flex-direction: column; gap: 0; } }
 .now .reel { display: block; animation: reel 12s cubic-bezier(0.7, 0, 0.2, 1) infinite; will-change: transform; }
 .now .reel span { display: block; height: 1.7em; line-height: 1.7em; color: var(--accent-ink); }
 @keyframes reel {
@@ -359,3 +361,9 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; }
   .row:hover h3, .facts div:hover, .stack-cell:hover p, .shot-row .shot:hover, .portrait:hover img { transform: none; padding-left: 0; }
   .cursor-dot { display: none; }
 }
+
+/* About */
+.about { max-width: 68ch; margin-left: 252px; }
+.about p { margin: 0 0 22px; font-size: 15.5px; line-height: 1.7; color: var(--dim); }
+.about p:first-child { color: var(--text); font-size: 17px; }
+@media (max-width: 860px) { .about { margin-left: 0; } .about p:first-child { font-size: 16px; } }
