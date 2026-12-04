@@ -165,7 +165,7 @@ export default function Home() {
 
         <section id="education" className="section">
           <div className="wrap">
-            <SecHead n="03" name="Education" title="From the laboratory bench to production code." />
+            <SecHead n="03" name="Education" title="Trained in a field where a wrong result has a cost." />
             <div className="rows">
               {education.map((e) => (
                 <div className="row" key={e.title} data-reveal>

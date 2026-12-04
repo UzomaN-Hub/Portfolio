@@ -71,7 +71,7 @@ export const education = [
     when: "Jan 2024 to Dec 2024",
     title: "Certificate in Software Engineering",
     org: "Jenga Tech Institute",
-    note: "Where the move from the laboratory to software began: JavaScript, React, Next.js, Python, Django and Git.",
+    note: "Where software joined my laboratory background: JavaScript, React, Next.js, Python, Django and Git.",
   },
   {
     when: "Sep 2015 to Sep 2020",
