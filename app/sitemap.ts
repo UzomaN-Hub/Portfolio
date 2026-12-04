@@ -1,42 +1,7 @@
-import { MetadataRoute } from 'next'
- 
+import type { MetadataRoute } from "next";
+import { seo } from "@/lib/data";
+import { SITE_URL } from "@/lib/site";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: 'https://www.uzomanwaiwu.com',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
-    {
-      url: 'https://www.uzomanwaiwu.com/#about',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: 'https://www.uzomanwaiwu.com/#skills',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://www.uzomanwaiwu.com/#projects',
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: 'https://www.uzomanwaiwu.com/#education-experience',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: 'https://www.uzomanwaiwu.com/#contact',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-  ]
+  return [{ url: `${SITE_URL}/`, lastModified: seo.lastModified, changeFrequency: "monthly", priority: 1 }];
 }
