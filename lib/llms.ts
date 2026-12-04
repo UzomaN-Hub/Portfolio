@@ -1,5 +1,5 @@
 import { companies, projects, seo } from "@/lib/data";
-import { education, experience, profile, SITE_URL, stack } from "@/lib/site";
+import { about, education, experience, profile, SITE_URL, stack } from "@/lib/site";
 
 /** Both llms files are generated from the same data as the page, so they cannot drift out of date. */
 export function llmsShort(): string {
@@ -9,7 +9,7 @@ export function llmsShort(): string {
     `> ${seo.description}`,
     "",
     "## Pages",
-    `- [Home](${SITE_URL}/): work, experience, education, stack and contact`,
+    `- [Home](${SITE_URL}/): about, work, experience, stack, education and contact`,
     `- [Full profile for language models](${SITE_URL}/llms-full.txt): the same facts in one document`,
     `- [Resume (PDF)](${SITE_URL}/Uzoma-Nwaiwu-Resume.pdf)`,
     "",
@@ -32,6 +32,9 @@ export function llmsFull(): string {
     "",
     `Canonical site: ${SITE_URL}/`,
     `Last updated: ${seo.lastModified}`,
+    "",
+    "## About",
+    ...about,
     "",
     "## Companies",
     ...companies.map((c) => `- ${c.name}: ${c.role} since ${c.since}. ${c.description}`),

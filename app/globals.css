@@ -361,3 +361,9 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; }
   .row:hover h3, .facts div:hover, .stack-cell:hover p, .shot-row .shot:hover, .portrait:hover img { transform: none; padding-left: 0; }
   .cursor-dot { display: none; }
 }
+
+/* About */
+.about { max-width: 68ch; margin-left: 252px; }
+.about p { margin: 0 0 22px; font-size: 15.5px; line-height: 1.7; color: var(--dim); }
+.about p:first-child { color: var(--text); font-size: 17px; }
+@media (max-width: 860px) { .about { margin-left: 0; } .about p:first-child { font-size: 16px; } }

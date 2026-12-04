@@ -5,7 +5,7 @@ import { LiveClock } from "@/components/LiveClock";
 import { Marquee } from "@/components/Marquee";
 import { Motion } from "@/components/Motion";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { education, experience, nav, profile, stack } from "@/lib/site";
+import { about, education, experience, nav, profile, stack } from "@/lib/site";
 
 function SecHead({ n, name, title, lede }: { n: string; name: string; title: string; lede?: string }) {
   return (
@@ -94,9 +94,18 @@ export default function Home() {
           <Marquee dir="right" label="Roles" items={["Founder, Tavnit Technologies", "Co-Founder, StackWise Solutions", "Software Engineer", "JavaScript Instructor", "Full-Stack Developer", "SiteOrbit", "Nigeria"]} />
         </section>
 
+        <section id="about" className="section">
+          <div className="wrap">
+            <SecHead n="01" name="About" title="Structure first, then the interface." />
+            <div className="about" data-reveal>
+              {about.map((para) => <p key={para}>{para}</p>)}
+            </div>
+          </div>
+        </section>
+
         <section id="work" className="section">
           <div className="wrap">
-            <SecHead n="01" name="Work" title="One project, taken all the way to production." />
+            <SecHead n="02" name="Work" title="One project, taken all the way to production." />
             <div className="work-top">
               <div data-reveal>
                 <h3 className="h3" style={{ fontSize: 44, letterSpacing: "-0.03em" }}>SiteOrbit</h3>
@@ -147,7 +156,7 @@ export default function Home() {
 
         <section id="experience" className="section">
           <div className="wrap">
-            <SecHead n="02" name="Experience" title="Shipping for startups, then for my own studio." />
+            <SecHead n="03" name="Experience" title="Shipping for startups, then for my own studio." />
             <div className="rows">
               {experience.map((e) => (
                 <div className="row" key={e.role + e.when} data-reveal>
@@ -165,7 +174,7 @@ export default function Home() {
 
         <section id="stack" className="section">
           <div className="wrap">
-            <SecHead n="03" name="Stack" title="What I reach for, and use in production." />
+            <SecHead n="04" name="Stack" title="What I reach for, and use in production." />
             <div className="stack-grid">
               {stack.map((s, i) => (
                 <div className="stack-cell" key={s.group} data-reveal style={{ ["--i" as string]: i }}>
@@ -179,7 +188,7 @@ export default function Home() {
 
         <section id="education" className="section">
           <div className="wrap">
-            <SecHead n="04" name="Education" title="Trained in a field where a wrong result has a cost." />
+            <SecHead n="05" name="Education" title="Trained in a field where a wrong result has a cost." />
             <div className="rows">
               {education.map((e) => (
                 <div className="row" key={e.title} data-reveal>
@@ -199,7 +208,7 @@ export default function Home() {
           <div className="wrap">
             <div className="contact-box" data-reveal>
               <div>
-                <p className="label" style={{ color: "var(--panel-dim)", marginBottom: 20 }}>05 / Contact</p>
+                <p className="label" style={{ color: "var(--panel-dim)", marginBottom: 20 }}>06 / Contact</p>
                 <h2 className="h2">Tell me what you are building.</h2>
                 <p className="lede">I reply to every message. Include a rough timeline and I will tell you plainly whether I am the right person for it.</p>
                 <dl className="facts">
