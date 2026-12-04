@@ -67,7 +67,87 @@ export function Motion() {
         });
       });
 
+      // Section titles: words rise out of a mask when scrolled into view.
+      const wordCtx = gsap.context(() => {
+        gsap.utils.toArray<HTMLElement>(".sec-head .h2").forEach((h) => {
+          const text = h.textContent ?? "";
+          h.setAttribute("aria-label", text);
+          h.textContent = "";
+          const spans: HTMLElement[] = [];
+          text.split(" ").forEach((w, i, arr) => {
+            const m = document.createElement("span");
+            m.className = "word-mask";
+            m.setAttribute("aria-hidden", "true");
+            const inner = document.createElement("span");
+            inner.textContent = w;
+            m.appendChild(inner);
+            h.appendChild(m);
+            if (i < arr.length - 1) h.appendChild(document.createTextNode(" "));
+            spans.push(inner);
+          });
+          gsap.fromTo(spans, { yPercent: 115 }, { yPercent: 0, duration: 0.9, ease: "expo.out", stagger: 0.05, scrollTrigger: { trigger: h, start: "top 90%", once: true } });
+        });
+        // List points and stack cells stagger in.
+        gsap.utils.toArray<HTMLElement>(".row ul").forEach((ul) => {
+          gsap.from(ul.children, { opacity: 0, x: -16, duration: 0.7, ease: "power3.out", stagger: 0.08, scrollTrigger: { trigger: ul, start: "top 90%", once: true } });
+        });
+        gsap.from(".facts div", { opacity: 0, y: 14, duration: 0.7, ease: "power3.out", stagger: 0.07, scrollTrigger: { trigger: ".facts", start: "top 90%", once: true } });
+        gsap.from(".shot-row .shot", { opacity: 0, y: 40, duration: 1, ease: "expo.out", stagger: 0.15, scrollTrigger: { trigger: ".shot-row", start: "top 90%", once: true } });
+        gsap.from(".footer .wrap > span", { opacity: 0, y: 12, duration: 0.8, stagger: 0.1, scrollTrigger: { trigger: ".footer", start: "top 98%", once: true } });
+      });
+
+      // Pointer effects, fine pointers only: magnetic buttons, portrait tilt, follower dot.
+      const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      const offs: Array<() => void> = [];
+      if (fine) {
+        document.querySelectorAll<HTMLElement>(".btn").forEach((b) => {
+          const mx = gsap.quickTo(b, "x", { duration: 0.5, ease: "power3.out" });
+          const my = gsap.quickTo(b, "y", { duration: 0.5, ease: "power3.out" });
+          const move = (e: PointerEvent) => {
+            const r = b.getBoundingClientRect();
+            mx((e.clientX - (r.left + r.width / 2)) * 0.25);
+            my((e.clientY - (r.top + r.height / 2)) * 0.35);
+          };
+          const leave = () => { mx(0); my(0); };
+          b.addEventListener("pointermove", move);
+          b.addEventListener("pointerleave", leave);
+          offs.push(() => { b.removeEventListener("pointermove", move); b.removeEventListener("pointerleave", leave); });
+        });
+        const pt = document.querySelector<HTMLElement>(".portrait");
+        if (pt) {
+          const rx = gsap.quickTo(pt, "rotationY", { duration: 0.6, ease: "power3.out" });
+          const ry = gsap.quickTo(pt, "rotationX", { duration: 0.6, ease: "power3.out" });
+          gsap.set(pt, { transformPerspective: 900 });
+          const move = (e: PointerEvent) => {
+            const r = pt.getBoundingClientRect();
+            rx(((e.clientX - r.left) / r.width - 0.5) * 8);
+            ry(-((e.clientY - r.top) / r.height - 0.5) * 8);
+          };
+          const leave = () => { rx(0); ry(0); };
+          pt.addEventListener("pointermove", move);
+          pt.addEventListener("pointerleave", leave);
+          offs.push(() => { pt.removeEventListener("pointermove", move); pt.removeEventListener("pointerleave", leave); });
+        }
+        const dot = document.createElement("div");
+        dot.className = "cursor-dot";
+        dot.setAttribute("aria-hidden", "true");
+        document.body.appendChild(dot);
+        const dx = gsap.quickTo(dot, "x", { duration: 0.25, ease: "power3.out" });
+        const dy = gsap.quickTo(dot, "y", { duration: 0.25, ease: "power3.out" });
+        const mv = (e: PointerEvent) => {
+          dot.classList.add("on");
+          dx(e.clientX); dy(e.clientY);
+          dot.classList.toggle("big", !!(e.target as HTMLElement).closest("a, button, .btn, input, textarea"));
+        };
+        const out = () => dot.classList.remove("on");
+        window.addEventListener("pointermove", mv);
+        document.documentElement.addEventListener("pointerleave", out);
+        offs.push(() => { window.removeEventListener("pointermove", mv); document.documentElement.removeEventListener("pointerleave", out); dot.remove(); });
+      }
+
       cleanup = () => {
+        offs.forEach((f) => f());
+        wordCtx.revert();
         ctx.revert();
         gsap.ticker.remove(tick);
         gsap.ticker.remove(ease);

@@ -217,8 +217,8 @@ export default function Home() {
 
       <footer className="footer">
         <div className="wrap">
-          <span>{profile.name}. Founder of Tavnit Technologies. {new Date().getFullYear()}.</span>
-          <span>Co-Founder, StackWise Solutions</span>
+          <span>{profile.name}. {new Date().getFullYear()}.</span>
+          <span>Founder of Tavnit Technologies</span>
         </div>
       </footer>
     </>
