@@ -163,9 +163,23 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="stack" className="section">
+          <div className="wrap">
+            <SecHead n="03" name="Stack" title="What I reach for, and use in production." />
+            <div className="stack-grid">
+              {stack.map((s, i) => (
+                <div className="stack-cell" key={s.group} data-reveal style={{ ["--i" as string]: i }}>
+                  <h3>{s.group}</h3>
+                  <p>{s.items}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="education" className="section">
           <div className="wrap">
-            <SecHead n="03" name="Education" title="Trained in a field where a wrong result has a cost." />
+            <SecHead n="04" name="Education" title="Trained in a field where a wrong result has a cost." />
             <div className="rows">
               {education.map((e) => (
                 <div className="row" key={e.title} data-reveal>
@@ -175,20 +189,6 @@ export default function Home() {
                     <p className="at">{e.org}</p>
                     {e.note ? <p className="note">{e.note}</p> : null}
                   </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="stack" className="section">
-          <div className="wrap">
-            <SecHead n="04" name="Stack" title="What I reach for, and use in production." />
-            <div className="stack-grid">
-              {stack.map((s, i) => (
-                <div className="stack-cell" key={s.group} data-reveal style={{ ["--i" as string]: i }}>
-                  <h3>{s.group}</h3>
-                  <p>{s.items}</p>
                 </div>
               ))}
             </div>
