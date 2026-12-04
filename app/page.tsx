@@ -1,49 +1,226 @@
-"use client";
+import Image from "next/image";
+import { Btn } from "@/components/Btn";
+import { ContactForm } from "@/components/ContactForm";
+import { LiveClock } from "@/components/LiveClock";
+import { Marquee } from "@/components/Marquee";
+import { Motion } from "@/components/Motion";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { education, experience, nav, profile, stack } from "@/lib/site";
 
-import ThemeProvider from "@/components/Providers/ThemeProvider";
-import TopNav from "@/components/Layout/TopNav";
-import SectionDots from "@/components/Layout/SectionDots";
-import Intro from "@/components/Sections/Intro";
-import About from "@/components/Sections/about";
-import EducationExperience from "@/components/Sections/education&experience";
-import Project from "@/components/Sections/project";
-import SkillCard from "@/components/UI/SkillCard";
-import Contact from "@/components/Sections/contact";
-import Recommendation from "@/components/UI/Recommendation";
-import Footer from "@/components/Layout/footer";
-import AnimateOnScroll from "@/components/UI/AnimateOnScroll";
-import FloatingWhatsApp from "@/components/UI/FloatingWhatsApp";
+function SecHead({ n, name, title, lede }: { n: string; name: string; title: string; lede?: string }) {
+  return (
+    <div className="sec-head">
+      <div>
+        <div className="rule" />
+        <div className="label caret"><b>{n}</b> / {name}</div>
+      </div>
+      <div data-reveal>
+        <h2 className="h2">{title}</h2>
+        {lede ? <p className="lede" style={{ marginTop: 20 }}>{lede}</p> : null}
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
-    <ThemeProvider>
-      <main className="min-h-screen w-full max-w-full overflow-x-clip scroll-smooth bg-slate-50 text-slate-950 transition-colors duration-500 dark:bg-slate-950 dark:text-white">
-        <TopNav />
-        <SectionDots />
+    <>
+      <Motion />
+      <div className="progress" aria-hidden="true" />
+      <header className="header">
+        <div className="wrap">
+          <a href="#top" className="brand">Uzoma Nwaiwu</a>
+          <nav className="nav" aria-label="Primary">
+            {nav.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
+          </nav>
+          <div className="head-right">
+            <ThemeToggle />
+            <Btn href="#contact" small>Start a conversation</Btn>
+          </div>
+        </div>
+      </header>
 
-        <FloatingWhatsApp />
-        <Intro />
+      <main id="top">
+        <section className="hero">
+          <div className="wrap hero-grid">
+            <div>
+              <div className="now label" data-hero>
+                <span>Software Engineer, Full-Stack</span>
+                <span className="win" aria-hidden="true">
+                  <span className="reel">
+                    <span>Founder, Tavnit Technologies</span>
+                    <span>Co-Founder, StackWise Solutions</span>
+                    <span>Next.js, FastAPI, PostgreSQL</span>
+                    <span>Mercor AI agent evaluation</span>
+                    <span>Founder, Tavnit Technologies</span>
+                  </span>
+                </span>
+              </div>
+              <h1 className="display">
+                <span className="line-mask"><span>Products that</span></span>
+                <span className="line-mask"><span>keep working</span></span>
+                <span className="line-mask"><span>after launch<span className="dot">.</span></span></span>
+              </h1>
+              <p className="lede" data-hero>
+                I design and build web applications with Next.js, FastAPI and PostgreSQL. I have taken a multi-tenant SaaS
+                to production, founded Tavnit Technologies, co-founded StackWise Solutions, and taught more than 20 developers JavaScript.
+              </p>
+              <div className="actions" data-hero>
+                <Btn href="#contact">Start a conversation</Btn>
+                <a className="tlink" href="/Uzoma-Nwaiwu-Resume.pdf" download>Download résumé</a>
+              </div>
+              <dl className="kv" data-hero>
+                <div><dt>Based</dt><dd>{profile.location}</dd></div>
+                <div><dt>Working with</dt><dd>Next.js, FastAPI, PostgreSQL</dd></div>
+                <div><dt>Companies</dt><dd>Tavnit Technologies, StackWise Solutions</dd></div>
+              </dl>
+            </div>
+            <div>
+              <div className="float">
+                <div className="portrait">
+                  <Image src="/uzoma.jpg" alt="Portrait of Uzoma Nwaiwu" width={1200} height={1500} priority sizes="(max-width: 960px) 100vw, 480px" />
+                </div>
+              </div>
+              <div className="caption label" data-hero>
+                <span><i className="live" aria-hidden="true" />{profile.location}</span>
+                <LiveClock />
+              </div>
+            </div>
+          </div>
+        </section>
 
-        <AnimateOnScroll delay={0.1}>
-          <About />
-        </AnimateOnScroll>
+        <section className="band" aria-label="Stack and roles">
+          <Marquee dir="left" big label="Stack" items={["Next.js", "FastAPI", "PostgreSQL", "TypeScript", "Python", "Docker", "React", "Redis"]} />
+          <Marquee dir="right" label="Roles" items={["Founder, Tavnit Technologies", "Co-Founder, StackWise Solutions", "Software Engineer", "JavaScript Instructor", "Full-Stack Developer", "SiteOrbit", "Nigeria"]} />
+        </section>
 
-        <EducationExperience />
+        <section id="work" className="section">
+          <div className="wrap">
+            <SecHead n="01" name="Work" title="One project, taken all the way to production." />
+            <div className="work-top">
+              <div data-reveal>
+                <h3 className="h3" style={{ fontSize: 44, letterSpacing: "-0.03em" }}>SiteOrbit</h3>
+                <p className="lede" style={{ marginTop: 16 }}>
+                  A multi-tenant website builder. Teams create, manage and publish sites inside isolated workspaces, and
+                  what each person can do depends on their role in the workspace.
+                </p>
+                <div className="actions" style={{ marginTop: 32 }}>
+                  <Btn href="https://site-orbit-beta.vercel.app" small>Open the live demo</Btn>
+                  <a className="tlink" href="https://github.com/UzomaN-Hub/SiteOrbit">Source on GitHub</a>
+                </div>
+              </div>
+              <dl className="facts" data-reveal>
+                <div><dt>What I built</dt><dd>The Next.js frontend and the FastAPI backend</dd></div>
+                <div><dt>Frontend</dt><dd>Next.js, TypeScript, Zustand, TanStack Query</dd></div>
+                <div><dt>Backend</dt><dd>FastAPI, PostgreSQL, JWT access and refresh tokens, Google OAuth2</dd></div>
+                <div><dt>Hosting</dt><dd>Vercel for the frontend, Render for the API</dd></div>
+                <div><dt>Tested with</dt><dd>Playwright end to end and axe accessibility, desktop and mobile, both themes</dd></div>
+              </dl>
+            </div>
 
-        <SkillCard />
+            <div className="shot-panel" data-reveal>
+              <div className="bar mono"><span>The builder</span><span>Light and dark</span></div>
+              <div className="shot xfade" data-parallax>
+                <Image src="/work/siteorbit-builder-dark.png" alt="SiteOrbit page builder with the section list, canvas and properties panel" width={1440} height={900} sizes="(max-width: 1240px) 100vw, 1200px" />
+                <Image src="/work/siteorbit-builder-light.png" alt="" aria-hidden="true" width={1440} height={900} sizes="(max-width: 1240px) 100vw, 1200px" />
+              </div>
+              <div className="shot-row">
+                <div>
+                  <div className="shot">
+                    <Image className="for-dark" src="/work/siteorbit-sites-dark.png" alt="SiteOrbit sites list with live and draft status" width={1440} height={900} sizes="(max-width: 760px) 100vw, 590px" />
+                    <Image className="for-light" src="/work/siteorbit-sites-light.png" alt="SiteOrbit sites list in light mode" width={1440} height={900} sizes="(max-width: 760px) 100vw, 590px" />
+                  </div>
+                  <p className="shot-cap">Sites</p>
+                </div>
+                <div>
+                  <div className="shot">
+                    <Image className="for-dark" src="/work/siteorbit-team-dark.png" alt="SiteOrbit team page with member roles" width={1440} height={900} sizes="(max-width: 760px) 100vw, 590px" />
+                    <Image className="for-light" src="/work/siteorbit-team-light.png" alt="SiteOrbit team page in light mode" width={1440} height={900} sizes="(max-width: 760px) 100vw, 590px" />
+                  </div>
+                  <p className="shot-cap">Team</p>
+                </div>
+              </div>
+            </div>
 
-        <AnimateOnScroll delay={0.1}>
-          <Project />
-        </AnimateOnScroll>
+          </div>
+        </section>
 
-        <Contact />
+        <section id="experience" className="section">
+          <div className="wrap">
+            <SecHead n="02" name="Experience" title="Shipping for startups, then for my own studio." />
+            <div className="rows">
+              {experience.map((e) => (
+                <div className="row" key={e.role + e.when} data-reveal>
+                  <div className="when">{e.when}</div>
+                  <div>
+                    <h3 className="h3">{e.role}</h3>
+                    <p className="at">{e.org}</p>
+                    <ul>{e.points.map((p) => <li key={p}>{p}</li>)}</ul>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-        <Recommendation />
+        <section id="education" className="section">
+          <div className="wrap">
+            <SecHead n="03" name="Education" title="From the laboratory bench to production code." />
+            <div className="rows">
+              {education.map((e) => (
+                <div className="row" key={e.title} data-reveal>
+                  <div className="when">{e.when}</div>
+                  <div>
+                    <h3 className="h3">{e.title}</h3>
+                    <p className="at">{e.org}</p>
+                    {e.note ? <p className="note">{e.note}</p> : null}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-        <AnimateOnScroll delay={0.1}>
-          <Footer />
-        </AnimateOnScroll>
+        <section id="stack" className="section">
+          <div className="wrap">
+            <SecHead n="04" name="Stack" title="What I reach for, and use in production." />
+            <div className="stack-grid">
+              {stack.map((s, i) => (
+                <div className="stack-cell" key={s.group} data-reveal style={{ ["--i" as string]: i }}>
+                  <h3>{s.group}</h3>
+                  <p>{s.items}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="section">
+          <div className="wrap">
+            <div className="contact-box" data-reveal>
+              <div>
+                <p className="label" style={{ color: "var(--panel-dim)", marginBottom: 20 }}>05 / Contact</p>
+                <h2 className="h2">Tell me what you are building.</h2>
+                <p className="lede">I reply to every message. Include a rough timeline and I will tell you plainly whether I am the right person for it.</p>
+                <dl className="facts">
+                  <div><dt>Email</dt><dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd></div>
+                  <div><dt>WhatsApp</dt><dd><a href={profile.whatsapp}>{profile.phone}</a></dd></div>
+                  <div><dt>LinkedIn</dt><dd><a href={profile.linkedin}>uzoma-nwaiwu</a></dd></div>
+                  <div><dt>GitHub</dt><dd><a href={profile.github}>UzomaN-Hub</a></dd></div>
+                </dl>
+              </div>
+              <ContactForm />
+            </div>
+          </div>
+        </section>
       </main>
-    </ThemeProvider>
+
+      <footer className="footer">
+        <div className="wrap">
+          <span>{profile.name}. {new Date().getFullYear()}.</span>
+          <span>Founder of Tavnit Technologies</span>
+        </div>
+      </footer>
+    </>
   );
 }
