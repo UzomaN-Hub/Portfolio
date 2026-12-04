@@ -11,10 +11,11 @@ export const profile = {
 };
 
 export const nav = [
+  { label: "About", href: "#about" },
   { label: "Work", href: "#work" },
   { label: "Experience", href: "#experience" },
-  { label: "Education", href: "#education" },
   { label: "Stack", href: "#stack" },
+  { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -71,7 +72,7 @@ export const education = [
     when: "Jan 2024 to Dec 2024",
     title: "Certificate in Software Engineering",
     org: "Jenga Tech Institute",
-    note: "Where the move from the laboratory to software began: JavaScript, React, Next.js, Python, Django and Git.",
+    note: "Where software joined my laboratory background: JavaScript, React, Next.js, Python, Django and Git.",
   },
   {
     when: "Sep 2015 to Sep 2020",
@@ -88,4 +89,9 @@ export const stack = [
   { group: "Data", items: "PostgreSQL, Supabase, Redis, MongoDB" },
   { group: "Delivery", items: "Docker, GitHub Actions, Git, Vercel, Railway, Render" },
   { group: "AI and automation", items: "OpenAI API, LLM integration, WhatsApp Cloud API, n8n, workflow automation" },
+];
+
+export const about = [
+  "Most web problems start in the planning, not in the code. A system that was never thought through gets expensive to change, hard to debug and impossible to hand to someone else. So the work starts with structure: who uses it, what each person is allowed to do, where the data lives, and what happens when something breaks. The interface comes after.",
+  "Teaching more than 20 developers made two things clear. Web development is proved by what ships, not by what is claimed. And people learn at different speeds, so a good system, like a good lesson, has to stay clear at any pace. Evaluating AI agents, which I am certified in through Mercor, builds the same habit: define what correct looks like before judging the output.",
 ];

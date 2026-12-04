@@ -5,7 +5,7 @@ import { LiveClock } from "@/components/LiveClock";
 import { Marquee } from "@/components/Marquee";
 import { Motion } from "@/components/Motion";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { education, experience, nav, profile, stack } from "@/lib/site";
+import { about, education, experience, nav, profile, stack } from "@/lib/site";
 
 function SecHead({ n, name, title, lede }: { n: string; name: string; title: string; lede?: string }) {
   return (
@@ -94,9 +94,18 @@ export default function Home() {
           <Marquee dir="right" label="Roles" items={["Founder, Tavnit Technologies", "Co-Founder, StackWise Solutions", "Software Engineer", "JavaScript Instructor", "Full-Stack Developer", "SiteOrbit", "Nigeria"]} />
         </section>
 
+        <section id="about" className="section">
+          <div className="wrap">
+            <SecHead n="01" name="About" title="Structure first, then the interface." />
+            <div className="about" data-reveal>
+              {about.map((para) => <p key={para}>{para}</p>)}
+            </div>
+          </div>
+        </section>
+
         <section id="work" className="section">
           <div className="wrap">
-            <SecHead n="01" name="Work" title="One project, taken all the way to production." />
+            <SecHead n="02" name="Work" title="One project, taken all the way to production." />
             <div className="work-top">
               <div data-reveal>
                 <h3 className="h3" style={{ fontSize: 44, letterSpacing: "-0.03em" }}>SiteOrbit</h3>
@@ -147,7 +156,7 @@ export default function Home() {
 
         <section id="experience" className="section">
           <div className="wrap">
-            <SecHead n="02" name="Experience" title="Shipping for startups, then for my own studio." />
+            <SecHead n="03" name="Experience" title="Shipping for startups, then for my own studio." />
             <div className="rows">
               {experience.map((e) => (
                 <div className="row" key={e.role + e.when} data-reveal>
@@ -156,24 +165,6 @@ export default function Home() {
                     <h3 className="h3">{e.role}</h3>
                     <p className="at">{e.org}</p>
                     <ul>{e.points.map((p) => <li key={p}>{p}</li>)}</ul>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="education" className="section">
-          <div className="wrap">
-            <SecHead n="03" name="Education" title="From the laboratory bench to production code." />
-            <div className="rows">
-              {education.map((e) => (
-                <div className="row" key={e.title} data-reveal>
-                  <div className="when">{e.when}</div>
-                  <div>
-                    <h3 className="h3">{e.title}</h3>
-                    <p className="at">{e.org}</p>
-                    {e.note ? <p className="note">{e.note}</p> : null}
                   </div>
                 </div>
               ))}
@@ -195,11 +186,29 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="education" className="section">
+          <div className="wrap">
+            <SecHead n="05" name="Education" title="Trained in a field where a wrong result has a cost." />
+            <div className="rows">
+              {education.map((e) => (
+                <div className="row" key={e.title} data-reveal>
+                  <div className="when">{e.when}</div>
+                  <div>
+                    <h3 className="h3">{e.title}</h3>
+                    <p className="at">{e.org}</p>
+                    {e.note ? <p className="note">{e.note}</p> : null}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="contact" className="section">
           <div className="wrap">
             <div className="contact-box" data-reveal>
               <div>
-                <p className="label" style={{ color: "var(--panel-dim)", marginBottom: 20 }}>05 / Contact</p>
+                <p className="label" style={{ color: "var(--panel-dim)", marginBottom: 20 }}>06 / Contact</p>
                 <h2 className="h2">Tell me what you are building.</h2>
                 <p className="lede">I reply to every message. Include a rough timeline and I will tell you plainly whether I am the right person for it.</p>
                 <dl className="facts">
