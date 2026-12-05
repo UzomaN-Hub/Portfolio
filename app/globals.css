@@ -385,3 +385,16 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
   .about p:first-child { font-size: 20px; }
   .footer { font-size: 15px; }
 }
+
+/* Small uppercase labels were too hard to read */
+.label, .mono { font-size: 15px; }
+.facts dt, .row .when, .stack-cell h3, .tbl th { font-size: 14px; }
+.kv div dt, .field span, .shot-cap { font-size: 13px; }
+.tags, .marq-half span { font-size: 14px; }
+@media (min-width: 1024px) {
+  .label, .mono { font-size: 16px; }
+  .facts dt, .row .when, .stack-cell h3, .tbl th { font-size: 15px; }
+  .kv div dt, .field span, .shot-cap { font-size: 14px; }
+  .tags, .marq-half span { font-size: 15px; }
+  .marq-big span { font-size: clamp(44px, 7vw, 104px); }
+}
