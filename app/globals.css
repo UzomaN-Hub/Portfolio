@@ -367,3 +367,21 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
 .about p { margin: 0 0 22px; font-size: 16px; line-height: 1.7; color: var(--dim); }
 .about p:first-child { color: var(--text); font-size: 18px; }
 @media (max-width: 860px) { .about { margin-left: 0; } .about p:first-child { font-size: 17px; } }
+
+/* Large screens: body copy and descriptions step up. Phones keep the smaller sizes above. */
+@media (min-width: 1024px) {
+  body { font-size: 17.5px; }
+  .lede { font-size: clamp(19px, 1.5vw, 22px); }
+  .nav a { font-size: 15.5px; }
+  .facts dd, table.tbl { font-size: 16.5px; }
+  .fixes li span.d { font-size: 16px; }
+  .row .at, .row li, .row .note { font-size: 16.5px; }
+  .row li::before { top: 18px; }
+  .stack-cell p { font-size: 18px; }
+  .tlink { font-size: 16.5px; }
+  .kv div dd { font-size: 16px; }
+  .field input, .field textarea { font-size: 17px; }
+  .about p { font-size: 17.5px; }
+  .about p:first-child { font-size: 20px; }
+  .footer { font-size: 15px; }
+}
