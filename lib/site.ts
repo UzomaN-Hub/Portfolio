@@ -25,7 +25,11 @@ export const experience = [
     role: "Founder",
     org: "Tavnit Technologies, Nigeria",
     points: [
-      "Founded a software company that builds reliable systems and websites for clients.",
+      "Founded a software company that designs and builds web systems for clients, from a first idea to a product running in production.",
+      "Design the architecture before any code is written: the data model, user roles and permissions, API boundaries and how each part is deployed.",
+      "Build engineered products, not quick sites: typed code, automated tests, containerised services and CI/CD deployments, so every release is repeatable and safe to ship.",
+      "Plan for the day after launch, with clear error handling and written decision records, so the product keeps working and the next developer can understand why it was built that way.",
+      "Offer web development, web maintenance and debugging for businesses and individuals who need a web solution or want an idea brought to life.",
     ],
   },
   {
@@ -35,6 +39,7 @@ export const experience = [
     points: [
       "Co-founded a software studio that designs and builds custom web applications for clients.",
       "Own the delivery cycle end to end: requirements scoping, pricing and contracts, system architecture, development and deployment.",
+      "Turn a rough client brief into a scoped, priced plan with clear deliverables before development begins, so expectations and delivery match.",
     ],
   },
   {
