@@ -83,7 +83,7 @@ export const education = [
     when: "Sep 2015 to Sep 2020",
     title: "Bachelor of Medical Laboratory Science",
     org: "Imo State University",
-    note: "Hematology, microbiology, immunology, histopathology and clinical chemistry. Five years of work where a wrong result has a cost.",
+    note: "Hematology, microbiology, immunology, histopathology and clinical chemistry. Five years of study where a wrong result has a cost.",
   },
 ];
 
