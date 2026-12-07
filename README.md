@@ -1,74 +1,61 @@
-# Uzoma Nwaiwu Portfolio
+# Uzoma Nwaiwu, portfolio
 
-## Overview
+Personal portfolio of Uzoma Nwaiwu, a Full-Stack Software Engineer and founder of Tavnit Technologies.
 
-This is a modern, responsive portfolio built with Next.js, showcasing my
-projects, skills, experience, and professional journey as a Software
-Engineer.
+Live: https://uzoma-nwaiwu.vercel.app
 
-## Tech Stack
+## Stack
 
--   Next.js
--   TypeScript
--   Tailwind CSS
--   Framer Motion
--   EmailJS
+- Next.js 16 (App Router), React 19, TypeScript
+- Tailwind CSS 4 with CSS-variable design tokens
+- GSAP and Lenis for motion, next-themes for light and dark
+- Resend for the contact form, called from a Next.js route handler
+- pnpm, deployed on Vercel
 
-## Features
+## What is in it
 
--   Modern UI/UX design
--   Smooth animations
--   Project showcase with expandable details
--   Skills carousel
--   Recommendations carousel
--   Contact form (EmailJS integration)
--   WhatsApp quick contact
--   Dark / Light / System theme
+- One-page site: about, work, experience, stack, education and contact
+- Contact form that posts to `/api/contact` (validation, honeypot, per-visitor rate limit, same-origin check)
+- SEO: metadata, JSON-LD, `sitemap.xml`, `robots.txt`, generated Open Graph images
+- `llms.txt` and `llms-full.txt`, generated from the same data as the page
 
-## Project Structure
+## Run it locally
 
-components/ Layout/ Sections/ UI/ data/
-
-app/ page.tsx layout.tsx
-
-## Setup Instructions
-
-### 1. Clone Repository
-
-git clone https://github.com/your-username/your-repo.git
-
-### 2. Install Dependencies
-
+```bash
 pnpm install
+pnpm dev        # http://localhost:4410
+```
 
-### 3. Run Development Server
+Other scripts: `pnpm build`, `pnpm start`, `pnpm lint`, `pnpm typecheck`.
 
-pnpm dev
+## Environment variables
 
-### 4. Build for Production
+Copy `.env.example` to `.env.local` and fill it in. Never commit `.env.local`.
 
-pnpm build
+| Variable | Required | Purpose |
+|---|---|---|
+| `RESEND_API_KEY` | Yes, for the contact form | Resend API key, server side only |
+| `CONTACT_TO` | No | Inbox that receives messages (defaults to the address in `lib/site.ts`) |
+| `CONTACT_FROM` | No | Sender address (defaults to Resend's test sender) |
+| `NEXT_PUBLIC_SITE_URL` | No | Canonical URL used in metadata, sitemap and `llms.txt` |
 
-## Environment Setup
+## Project layout
 
-Ensure EmailJS keys are correctly configured inside the contact
-component.
+```
+app/            routes, metadata files, API route
+components/     page components and the contact form
+lib/            site data (lib/site.ts, lib/data.ts) and llms generation
+public/         images, work screenshots and the résumé PDF
+```
 
-## Customization
+Page content lives in `lib/site.ts` and `lib/data.ts`, so the page, JSON-LD and `llms` files stay in sync.
 
--   Update project data in components/data/
--   Replace images in public/
--   Modify theme colors in Tailwind config
+## Deploy
 
-## Deployment
-
-Recommended platforms: - Vercel - Netlify
-
-## Author
-
-Uzoma Nwaiwu
+Pushes to `main` deploy to Vercel. Set the environment variables above in the Vercel project settings, then redeploy.
 
 ## Contact
 
--   GitHub: https://github.com/UzomaN-Hub
--   LinkedIn: https://www.linkedin.com/in/uzoma-nwaiwu
+- Email: uzomanwaiwu@gmail.com
+- LinkedIn: https://www.linkedin.com/in/uzoma-nwaiwu
+- GitHub: https://github.com/UzomaN-Hub
