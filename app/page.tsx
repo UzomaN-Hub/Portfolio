@@ -5,7 +5,10 @@ import { LiveClock } from "@/components/LiveClock";
 import { Marquee } from "@/components/Marquee";
 import { Motion } from "@/components/Motion";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { projects } from "@/lib/data";
 import { about, education, experience, nav, profile, stack } from "@/lib/site";
+
+const aliquot = projects[0];
 
 function SecHead({ n, name, title, lede }: { n: string; name: string; title: string; lede?: string }) {
   return (
@@ -63,7 +66,8 @@ export default function Home() {
               </h1>
               <p className="lede" data-hero>
                 I design and build web applications with Next.js, FastAPI and PostgreSQL. I have taken a multi-tenant SaaS
-                to production, founded Tavnit Technologies, co-founded StackWise Solutions, and taught more than 20 developers JavaScript.
+                to production, built Aliquot, a laboratory information system shaped by my medical laboratory training, founded
+                Tavnit Technologies, co-founded StackWise Solutions, and taught more than 20 developers JavaScript.
               </p>
               <div className="actions" data-hero>
                 <Btn href="#contact">Start a conversation</Btn>
@@ -90,8 +94,8 @@ export default function Home() {
         </section>
 
         <section className="band" aria-label="Stack and roles">
-          <Marquee dir="left" big label="Stack" items={["Next.js", "FastAPI", "PostgreSQL", "TypeScript", "Python", "Docker", "React", "Redis"]} />
-          <Marquee dir="right" label="Roles" items={["Founder, Tavnit Technologies", "Co-Founder, StackWise Solutions", "Software Engineer", "JavaScript Instructor", "Full-Stack Developer", "SiteOrbit", "Nigeria"]} />
+          <Marquee dir="left" big label="Stack" items={["Next.js", "FastAPI", "PostgreSQL", "TypeScript", "Python", "Docker", "React", "Redis", "Celery", "Playwright"]} />
+          <Marquee dir="right" label="Roles" items={["Founder, Tavnit Technologies", "Co-Founder, StackWise Solutions", "Software Engineer", "JavaScript Instructor", "Full-Stack Developer", "Aliquot", "SiteOrbit", "Nigeria"]} />
         </section>
 
         <section id="about" className="section">
@@ -105,10 +109,81 @@ export default function Home() {
 
         <section id="work" className="section">
           <div className="wrap">
-            <SecHead n="02" name="Work" title="One project, taken all the way to production." />
+            <SecHead n="02" name="Work" title="Two multi-tenant systems, built end to end." />
+            <article aria-labelledby="aliquot-title">
+              <div className="work-top">
+                <div data-reveal>
+                  <p className="label" style={{ marginBottom: 12 }}>Flagship project</p>
+                  <h3 id="aliquot-title" className="h3" style={{ fontSize: 44, letterSpacing: "-0.03em" }}>Aliquot</h3>
+                  <p className="lede" style={{ marginTop: 16 }}>
+                    A multi-tenant laboratory information system for Chemical Pathology, Haematology and Medical Microbiology.
+                    It follows a sample from the front desk to a verified, branded result the patient opens on their phone.
+                  </p>
+                  <p className="lede" style={{ marginTop: 16 }}>
+                    I trained as a medical laboratory scientist, so it works the way a bench does: STAT samples first, a Chief
+                    Scientist verifies before anything leaves the lab, and microbiology results grow over several days.
+                  </p>
+                  <div className="actions" style={{ marginTop: 32 }}>
+                    <Btn href={aliquot.demo} small>Open the live showcase</Btn>
+                    <a className="tlink" href={aliquot.github}>Source on GitHub</a>
+                    <a className="tlink" href={aliquot.caseStudy}>Read the case study</a>
+                  </div>
+                  <p className="work-note">
+                    A public showcase with fictional labs and patients. The API sleeps when idle, so the first request can take about 30 seconds.
+                  </p>
+                </div>
+                <dl className="facts" data-reveal>
+                  <div><dt>What I built</dt><dd>The whole system: product design, Next.js web app, FastAPI backend, database and CI</dd></div>
+                  <div><dt>Who uses it</dt><dd>Front desk, lab scientist, chief scientist, lab manager, patient and platform admin</dd></div>
+                  <div><dt>Frontend</dt><dd>Next.js, TypeScript, Tailwind CSS, TanStack Query, Zustand, React Hook Form, Zod</dd></div>
+                  <div><dt>Backend</dt><dd>FastAPI, SQLAlchemy, PostgreSQL, Celery, Redis, WeasyPrint PDFs, barcode labels</dd></div>
+                  <div><dt>Security</dt><dd>Argon2, two-step sign-in for senior roles, refresh-token rotation, idle sign-out</dd></div>
+                  <div><dt>Tested with</dt><dd>370+ Pytest tests, 250+ Vitest tests, 19 Playwright suites in three browsers, k6</dd></div>
+                </dl>
+              </div>
+
+              <ul className="highlights">
+                {aliquot.highlights?.map((h) => (
+                  <li key={h.title} data-reveal>
+                    <h4>{h.title}</h4>
+                    <p>{h.text}</p>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="shot-panel" data-reveal>
+                <div className="bar mono"><span>Aliquot</span><span>Fictional data</span></div>
+                <div className="shot">
+                  <Image src="/work/aliquot-result-entry.png" alt="Aliquot result entry: a low fasting glucose is flagged critical as it is typed" width={1280} height={720} sizes="(max-width: 1240px) 100vw, 1200px" />
+                </div>
+                <p className="shot-cap">Result entry, with critical flags as you type</p>
+                <div className="shot-row shot-row-three">
+                  <div>
+                    <div className="shot crop">
+                      <Image src="/work/aliquot-verify.png" alt="Aliquot verification screen showing who entered and who verified the result" width={1280} height={828} sizes="(max-width: 760px) 100vw, 440px" />
+                    </div>
+                    <p className="shot-cap">Verify and release</p>
+                  </div>
+                  <div>
+                    <div className="shot crop">
+                      <Image src="/work/aliquot-manager.png" alt="Aliquot manager home with the day's figures and results ready to give out" width={1245} height={1001} sizes="(max-width: 760px) 100vw, 440px" />
+                    </div>
+                    <p className="shot-cap">Manager home</p>
+                  </div>
+                  <div className="phone">
+                    <div className="shot">
+                      <Image src="/work/aliquot-patient.png" alt="Aliquot patient result page on a phone, showing an amended glucose value and the reason" width={390} height={844} sizes="260px" />
+                    </div>
+                    <p className="shot-cap">The patient&apos;s phone</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article aria-labelledby="siteorbit-title" style={{ marginTop: 112 }}>
             <div className="work-top">
               <div data-reveal>
-                <h3 className="h3" style={{ fontSize: 44, letterSpacing: "-0.03em" }}>SiteOrbit</h3>
+                <h3 id="siteorbit-title" className="h3" style={{ fontSize: 44, letterSpacing: "-0.03em" }}>SiteOrbit</h3>
                 <p className="lede" style={{ marginTop: 16 }}>
                   A multi-tenant website builder. Teams create, manage and publish sites inside isolated workspaces, and
                   what each person can do depends on their role in the workspace.
@@ -150,6 +225,7 @@ export default function Home() {
                 </div>
               </div>
             </div>
+            </article>
 
           </div>
         </section>
@@ -174,7 +250,7 @@ export default function Home() {
 
         <section id="stack" className="section">
           <div className="wrap">
-            <SecHead n="04" name="Stack" title="What I reach for, and use in production." />
+            <SecHead n="04" name="Stack" title="What I reach for, and have built with." />
             <div className="stack-grid">
               {stack.map((s, i) => (
                 <div className="stack-cell" key={s.group} data-reveal style={{ ["--i" as string]: i }}>

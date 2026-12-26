@@ -91,8 +91,12 @@ export function Motion() {
         gsap.utils.toArray<HTMLElement>(".row ul").forEach((ul) => {
           gsap.from(ul.children, { opacity: 0, x: -16, duration: 0.7, ease: "power3.out", stagger: 0.08, scrollTrigger: { trigger: ul, start: "top 90%", once: true } });
         });
-        gsap.from(".facts div", { opacity: 0, y: 14, duration: 0.7, ease: "power3.out", stagger: 0.07, scrollTrigger: { trigger: ".facts", start: "top 90%", once: true } });
-        gsap.from(".shot-row .shot", { opacity: 0, y: 40, duration: 1, ease: "expo.out", stagger: 0.15, scrollTrigger: { trigger: ".shot-row", start: "top 90%", once: true } });
+        gsap.utils.toArray<HTMLElement>(".facts").forEach((dl) => {
+          gsap.from(dl.children, { opacity: 0, y: 14, duration: 0.7, ease: "power3.out", stagger: 0.07, scrollTrigger: { trigger: dl, start: "top 90%", once: true } });
+        });
+        gsap.utils.toArray<HTMLElement>(".shot-row").forEach((row) => {
+          gsap.from(row.querySelectorAll(".shot"), { opacity: 0, y: 40, duration: 1, ease: "expo.out", stagger: 0.15, scrollTrigger: { trigger: row, start: "top 90%", once: true } });
+        });
         gsap.from(".footer .wrap > span", { opacity: 0, y: 12, duration: 0.8, stagger: 0.1, scrollTrigger: { trigger: ".footer", start: "top 98%", once: true } });
       });
 
