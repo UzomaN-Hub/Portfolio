@@ -234,6 +234,9 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
 .contact-box .facts { border-color: var(--panel-line); margin-top: 40px; }
 .contact-box .facts div { border-color: var(--panel-line); }
 .contact-box .facts dt { color: var(--panel-dim); }
+.contact-box .facts div { grid-template-columns: minmax(0, 140px) minmax(0, 1fr); }
+.contact-box .facts dd { overflow-wrap: anywhere; }
+.contact-box > * { min-width: 0; }
 .contact-box a { text-decoration-color: var(--panel-line); }
 .contact-box a:hover { color: #fff; }
 .field { display: block; margin-bottom: 20px; }
