@@ -52,7 +52,6 @@ export default function Home() {
                 <span className="win" aria-hidden="true">
                   <span className="reel">
                     <span>Founder, Tavnit Technologies</span>
-                    <span>Co-Founder, StackWise Solutions</span>
                     <span>Next.js, FastAPI, PostgreSQL</span>
                     <span>Mercor AI agent evaluation</span>
                     <span>Founder, Tavnit Technologies</span>
@@ -67,7 +66,7 @@ export default function Home() {
               <p className="lede" data-hero>
                 I design and build web applications with Next.js, FastAPI and PostgreSQL. I have taken a multi-tenant SaaS
                 to production, built Aliquot, a laboratory information system shaped by my medical laboratory training, founded
-                Tavnit Technologies, co-founded StackWise Solutions, and taught more than 20 developers JavaScript.
+                Tavnit Technologies, and taught more than 20 developers JavaScript.
               </p>
               <div className="actions" data-hero>
                 <Btn href="#contact">Start a conversation</Btn>
@@ -76,7 +75,7 @@ export default function Home() {
               <dl className="kv" data-hero>
                 <div><dt>Based</dt><dd>{profile.location}</dd></div>
                 <div><dt>Working with</dt><dd>Next.js, FastAPI, PostgreSQL</dd></div>
-                <div><dt>Companies</dt><dd>Tavnit Technologies, StackWise Solutions</dd></div>
+                <div><dt>Company</dt><dd>Tavnit Technologies</dd></div>
               </dl>
             </div>
             <div>
@@ -95,7 +94,7 @@ export default function Home() {
 
         <section className="band" aria-label="Stack and roles">
           <Marquee dir="left" big label="Stack" items={["Next.js", "FastAPI", "PostgreSQL", "TypeScript", "Python", "Docker", "React", "Redis", "Celery", "Playwright"]} />
-          <Marquee dir="right" label="Roles" items={["Founder, Tavnit Technologies", "Co-Founder, StackWise Solutions", "Software Engineer", "JavaScript Instructor", "Full-Stack Developer", "Aliquot", "SiteOrbit", "Nigeria"]} />
+          <Marquee dir="right" label="Roles" items={["Founder, Tavnit Technologies", "Software Engineer", "JavaScript Instructor", "Full-Stack Developer", "Aliquot", "SiteOrbit", "Nigeria"]} />
         </section>
 
         <section id="about" className="section">
@@ -232,7 +231,7 @@ export default function Home() {
 
         <section id="experience" className="section">
           <div className="wrap">
-            <SecHead n="03" name="Experience" title="Shipping for startups, then for my own studio." />
+            <SecHead n="03" name="Experience" title="Shipping for startups, then for my own company." />
             <div className="rows">
               {experience.map((e) => (
                 <div className="row" key={e.role + e.when} data-reveal>

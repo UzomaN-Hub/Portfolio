@@ -47,12 +47,6 @@ export const companies = [
     since: "2026",
     description: "A software company that builds reliable systems and websites for clients.",
   },
-  {
-    name: "StackWise Solutions",
-    role: "Co-Founder",
-    since: "2026",
-    description: "A software studio that designs and builds custom web applications for clients.",
-  },
 ];
 
 export const seo = {
