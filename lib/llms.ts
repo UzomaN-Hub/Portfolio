@@ -52,10 +52,12 @@ export function llmsFull(): string {
       "",
       `### ${p.name}`,
       p.summary,
+      ...("highlights" in p ? (p.highlights ?? []).map((h) => `- ${h.title}: ${h.text}`) : []),
       `- Stack: ${p.stack.join(", ")}`,
       `- Hosting: ${p.hosting}`,
       `- Live demo: ${p.demo}`,
       `- Source: ${p.github}`,
+      ...("caseStudy" in p && p.caseStudy ? [`- Case study: ${p.caseStudy}`] : []),
     );
   }
   out.push("", "## Skills");

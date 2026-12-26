@@ -88,12 +88,15 @@ export const education = [
 ];
 
 export const stack = [
-  { group: "Frontend", items: "React, Next.js, Tailwind CSS, Zustand, shadcn/ui, TanStack Query, Framer Motion, GSAP" },
-  { group: "Backend", items: "FastAPI, REST APIs, SQLAlchemy, Alembic, JWT and OAuth2, role-based access control, webhooks, Celery, Pytest" },
+  { group: "Frontend", items: "React, Next.js, Tailwind CSS, Zustand, shadcn/ui, TanStack Query, Framer Motion, GSAP, React Hook Form, Zod" },
+  { group: "Backend", items: "FastAPI, REST APIs, SQLAlchemy, Alembic, JWT and OAuth2, role-based access control, webhooks, Celery, Pytest, Pydantic, Argon2, two-step sign-in (TOTP), WeasyPrint" },
   { group: "Languages", items: "TypeScript, JavaScript, Python" },
-  { group: "Data", items: "PostgreSQL, Supabase, Redis, MongoDB" },
-  { group: "Delivery", items: "Docker, GitHub Actions, Git, Vercel, Railway, Render" },
+  { group: "Data", items: "PostgreSQL, Supabase, Redis, MongoDB, row-level security, S3-compatible storage" },
+  { group: "Delivery", items: "Docker, GitHub Actions, Git, Vercel, Railway, Render, Docker Compose, uv, pnpm" },
   { group: "AI and automation", items: "OpenAI API, LLM integration, WhatsApp Cloud API, n8n, workflow automation" },
+  { group: "Testing", items: "Pytest, Vitest, Testing Library, Playwright, k6 load testing, performance budgets" },
+  { group: "Code quality", items: "Ruff, mypy (strict), import-linter, ESLint, Prettier" },
+  { group: "Security and monitoring", items: "CodeQL, Semgrep, gitleaks, pip-audit, Sentry" },
 ];
 
 export const about = [
