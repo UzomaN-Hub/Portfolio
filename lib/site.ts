@@ -22,7 +22,7 @@ export const nav = [
 export const experience = [
   {
     when: "2026 to present",
-    role: "Founder",
+    role: "Founder / Software Engineer",
     org: "Tavnit Technologies, Nigeria",
     points: [
       "Founded a software company that designs and builds web systems for clients, from a first idea to a product running in production.",
@@ -33,7 +33,7 @@ export const experience = [
     ],
   },
   {
-    when: "Sep 2025 to Apr 2026",
+    when: "Sep 2025 to Jun 2026",
     role: "Software Engineer and JavaScript Instructor",
     org: "Jenga Tech, Nigeria",
     points: [

@@ -51,10 +51,10 @@ export default function Home() {
                 <span>Software Engineer, Full-Stack</span>
                 <span className="win" aria-hidden="true">
                   <span className="reel">
-                    <span>Founder, Tavnit Technologies</span>
+                    <span>Founder / Software Engineer</span>
                     <span>Next.js, FastAPI, PostgreSQL</span>
                     <span>Mercor AI agent evaluation</span>
-                    <span>Founder, Tavnit Technologies</span>
+                    <span>Founder / Software Engineer</span>
                   </span>
                 </span>
               </div>
@@ -94,7 +94,7 @@ export default function Home() {
 
         <section className="band" aria-label="Stack and roles">
           <Marquee dir="left" big label="Stack" items={["Next.js", "FastAPI", "PostgreSQL", "TypeScript", "Python", "Docker", "React", "Redis", "Celery", "Playwright"]} />
-          <Marquee dir="right" label="Roles" items={["Founder, Tavnit Technologies", "Software Engineer", "JavaScript Instructor", "Full-Stack Developer", "Aliquot", "SiteOrbit", "Nigeria"]} />
+          <Marquee dir="right" label="Roles" items={["Founder / Software Engineer, Tavnit Technologies", "Software Engineer", "JavaScript Instructor", "Full-Stack Developer", "Aliquot", "SiteOrbit", "Nigeria"]} />
         </section>
 
         <section id="about" className="section">
@@ -302,7 +302,7 @@ export default function Home() {
       <footer className="footer">
         <div className="wrap">
           <span>{profile.name}. {new Date().getFullYear()}.</span>
-          <span>Founder of Tavnit Technologies</span>
+          <span>Founder / Software Engineer, Tavnit Technologies</span>
         </div>
       </footer>
     </>
