@@ -14,7 +14,7 @@ Live: https://uzoma-nwaiwu.vercel.app
 
 ## What is in it
 
-- One-page site: about, work, experience, stack, education and contact
+- One-page site: about, work (Aliquot and SiteOrbit), experience, stack, education and contact
 - Contact form that posts to `/api/contact` (validation, honeypot, per-visitor rate limit, same-origin check)
 - SEO: metadata, JSON-LD, `sitemap.xml`, `robots.txt`, generated Open Graph images
 - `llms.txt` and `llms-full.txt`, generated from the same data as the page
