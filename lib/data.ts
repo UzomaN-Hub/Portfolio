@@ -43,7 +43,7 @@ export const projects = [
 export const companies = [
   {
     name: "Tavnit Technologies",
-    role: "Founder",
+    role: "Founder / Software Engineer",
     since: "2026",
     description: "A software company that builds reliable systems and websites for clients.",
   },
