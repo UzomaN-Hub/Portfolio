@@ -51,10 +51,10 @@ export default function Home() {
                 <span>Software Engineer, Full-Stack</span>
                 <span className="win" aria-hidden="true">
                   <span className="reel">
-                    <span>Founder / Software Engineer</span>
+                    <span>Founder, Tavnit Technologies</span>
                     <span>Next.js, FastAPI, PostgreSQL</span>
                     <span>Mercor AI agent evaluation</span>
-                    <span>Founder / Software Engineer</span>
+                    <span>Founder, Tavnit Technologies</span>
                   </span>
                 </span>
               </div>
