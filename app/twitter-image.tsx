@@ -14,7 +14,7 @@ export default function OgImage() {
             Uzoma Nwaiwu<span style={{ color: "#d9541e" }}>.</span>
           </div>
           <div style={{ display: "flex", fontSize: 38, marginTop: 28, color: "#4a4c52" }}>
-            Founder of Tavnit Technologies. Co-Founder of StackWise Solutions.
+            Founder of Tavnit Technologies.
           </div>
         </div>
         <div style={{ display: "flex", background: "#1c1d21", color: "#ebe8e2", padding: "22px 30px", fontSize: 28, justifyContent: "space-between" }}>

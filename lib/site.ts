@@ -33,16 +33,6 @@ export const experience = [
     ],
   },
   {
-    when: "2026 to present",
-    role: "Co-Founder and Full-Stack Developer",
-    org: "StackWise Solutions, Nigeria",
-    points: [
-      "Co-founded a software studio that designs and builds custom web applications for clients.",
-      "Own the delivery cycle end to end: requirements scoping, pricing and contracts, system architecture, development and deployment.",
-      "Turn a rough client brief into a scoped, priced plan with clear deliverables before development begins, so expectations and delivery match.",
-    ],
-  },
-  {
     when: "Sep 2025 to Apr 2026",
     role: "Software Engineer and JavaScript Instructor",
     org: "Jenga Tech, Nigeria",

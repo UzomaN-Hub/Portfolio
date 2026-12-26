@@ -23,7 +23,6 @@ export const metadata: Metadata = {
     "Uzoma Nwaiwu",
     "Full-Stack Software Engineer",
     "Tavnit Technologies",
-    "StackWise Solutions",
     "Next.js developer",
     "FastAPI developer",
     "PostgreSQL",

@@ -282,14 +282,13 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
 .now > span { white-space: nowrap; }
 .now .win { display: block; height: 1.7em; overflow: hidden; min-width: 0; max-width: 100%; }
 @media (max-width: 640px) { .now { flex-direction: column; gap: 0; } }
-.now .reel { display: block; animation: reel 12s cubic-bezier(0.7, 0, 0.2, 1) infinite; will-change: transform; }
+.now .reel { display: block; animation: reel 9s cubic-bezier(0.7, 0, 0.2, 1) infinite; will-change: transform; }
 .now .reel span { display: block; height: 1.7em; line-height: 1.7em; color: var(--accent-ink); }
 @keyframes reel {
-  0%, 20% { transform: translateY(0); }
-  25%, 45% { transform: translateY(-1.7em); }
-  50%, 70% { transform: translateY(-3.4em); }
-  75%, 95% { transform: translateY(-5.1em); }
-  100% { transform: translateY(-6.8em); }
+  0%, 27% { transform: translateY(0); }
+  33%, 60% { transform: translateY(-1.7em); }
+  66%, 93% { transform: translateY(-3.4em); }
+  100% { transform: translateY(-5.1em); }
 }
 .display .dot { display: inline-block; transform-origin: 50% 80%; animation: pulse 2.6s ease-in-out infinite; }
 @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
