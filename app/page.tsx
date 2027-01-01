@@ -94,7 +94,7 @@ export default function Home() {
 
         <section className="band" aria-label="Stack and roles">
           <Marquee dir="left" big label="Stack" items={["Next.js", "FastAPI", "PostgreSQL", "TypeScript", "Python", "Docker", "React", "Redis", "Celery", "Playwright"]} />
-          <Marquee dir="right" label="Roles" items={["Founder / Software Engineer, Tavnit Technologies", "Software Engineer", "JavaScript Instructor", "Full-Stack Developer", "Aliquot", "SiteOrbit", "Nigeria"]} />
+          <Marquee dir="right" label="Roles" items={["Founder / Software Engineer, Tavnit Technologies", "Software Engineer", "JavaScript Instructor", "Full-Stack Developer", "Aliquot", "tavnittech.com", "SiteOrbit", "Nigeria"]} />
         </section>
 
         <section id="about" className="section">
@@ -108,7 +108,7 @@ export default function Home() {
 
         <section id="work" className="section">
           <div className="wrap">
-            <SecHead n="02" name="Work" title="Two multi-tenant systems, built end to end." />
+            <SecHead n="02" name="Work" title="Three systems, each built end to end." />
             <article aria-labelledby="aliquot-title">
               <div className="work-top">
                 <div data-reveal>
@@ -174,6 +174,63 @@ export default function Home() {
                       <Image src="/work/aliquot-patient.png" alt="Aliquot patient result page on a phone, showing an amended glucose value and the reason" width={390} height={844} sizes="260px" />
                     </div>
                     <p className="shot-cap">The patient&apos;s phone</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article aria-labelledby="tavnit-title" style={{ marginTop: 112 }}>
+              <div className="work-top">
+                <div data-reveal>
+                  <p className="label" style={{ marginBottom: 12 }}>Live in production</p>
+                  <h3 id="tavnit-title" className="h3" style={{ fontSize: 44, letterSpacing: "-0.03em" }}>Tavnit Technologies website</h3>
+                  <p className="lede" style={{ marginTop: 16 }}>
+                    The company website of Tavnit Technologies, live at tavnittech.com. It is a static Next.js site with one small
+                    Cloudflare Worker behind the project enquiry form, and no database.
+                  </p>
+                  <p className="lede" style={{ marginTop: 16 }}>
+                    I wrote the architecture, design, content and security documents before the code, then built the site, its
+                    tests and its release pipeline, and launched it.
+                  </p>
+                  <div className="actions" style={{ marginTop: 32 }}>
+                    <Btn href="https://tavnittech.com" small>Open tavnittech.com</Btn>
+                    <a className="tlink" href="https://github.com/UzomaN-Hub/tavnit-site">Source on GitHub</a>
+                  </div>
+                </div>
+                <dl className="facts" data-reveal>
+                  <div><dt>What I built</dt><dd>Everything: planning documents, design, copy, the site, the Worker, tests and CI/CD</dd></div>
+                  <div><dt>Frontend</dt><dd>Next.js 16 static export, React 19, strict TypeScript, Tailwind CSS 4, GSAP</dd></div>
+                  <div><dt>Backend</dt><dd>One Cloudflare Worker: origin check, validation, Turnstile, rate limit, emails through Resend</dd></div>
+                  <div><dt>Privacy</dt><dd>Analytics and conversion tracking only after the visitor consents</dd></div>
+                  <div><dt>Tested with</dt><dd>320+ Vitest tests, 100+ Playwright tests with axe accessibility checks on desktop and phone sizes</dd></div>
+                  <div><dt>Release</dt><dd>CI runs lint, types, build, a Lighthouse gate, CodeQL, gitleaks and a dependency audit; a merge to main deploys to Cloudflare</dd></div>
+                </dl>
+              </div>
+
+              <div className="shot-panel" data-reveal>
+                <div className="bar mono"><span>tavnittech.com</span><span>Live</span></div>
+                <div className="shot">
+                  <Image src="/work/tavnit-home.png" alt="Tavnit Technologies home page with the headline We Engineer Software Systems and a layered system illustration" width={1440} height={900} sizes="(max-width: 1240px) 100vw, 1200px" />
+                </div>
+                <p className="shot-cap">Home page</p>
+                <div className="shot-row shot-row-three">
+                  <div>
+                    <div className="shot crop">
+                      <Image src="/work/tavnit-capability.png" alt="Tavnit capability page for system architecture and technical consulting" width={1440} height={900} sizes="(max-width: 760px) 100vw, 440px" />
+                    </div>
+                    <p className="shot-cap">A capability page</p>
+                  </div>
+                  <div>
+                    <div className="shot crop">
+                      <Image src="/work/tavnit-start.png" alt="Tavnit project enquiry form, step one: choose what you need" width={750} height={500} sizes="(max-width: 760px) 100vw, 440px" />
+                    </div>
+                    <p className="shot-cap">The project enquiry form</p>
+                  </div>
+                  <div className="phone">
+                    <div className="shot">
+                      <Image src="/work/tavnit-mobile.png" alt="Tavnit Technologies home page on a phone" width={390} height={844} sizes="260px" />
+                    </div>
+                    <p className="shot-cap">On a phone</p>
                   </div>
                 </div>
               </div>
