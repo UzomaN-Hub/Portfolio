@@ -29,6 +29,16 @@ export const projects = [
     hosting: "Vercel (frontend), Render (API), on free tiers with fictional data",
   },
   {
+    slug: "tavnit-website",
+    name: "Tavnit Technologies website",
+    summary:
+      "The company website of Tavnit Technologies at tavnittech.com: a static Next.js site with one small Cloudflare Worker that handles the project enquiry form. Designed, written, built, tested and launched end to end.",
+    demo: "https://tavnittech.com",
+    github: "https://github.com/UzomaN-Hub/tavnit-site",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Cloudflare Workers", "Turnstile", "Resend", "Vitest", "Playwright", "GitHub Actions"],
+    hosting: "Cloudflare (static site and Worker)",
+  },
+  {
     slug: "siteorbit",
     name: "SiteOrbit",
     summary:
@@ -67,11 +77,12 @@ export const seo = {
     "Laboratory information systems",
     "Row-level security",
     "Celery background jobs",
+    "Cloudflare Workers",
     "Automated testing with Pytest, Vitest and Playwright",
     "Docker",
     "CI/CD",
     "OpenAI API",
     "Workflow automation",
   ],
-  lastModified: "2026-12-26",
+  lastModified: "2027-01-01",
 };
